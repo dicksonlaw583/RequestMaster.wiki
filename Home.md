@@ -5,6 +5,7 @@ Welcome to the Request Master wiki!
 - [Configurations](Configurations)
 - [How to Use](How-to-Use)
 - [HTML5 Limitations](HTML5-Limitations)
+- [Running the Test Suite](Running-the-Test-Suite)
 
 ## Function Listings
 
