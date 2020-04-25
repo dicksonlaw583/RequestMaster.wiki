@@ -9,7 +9,6 @@ Welcome to the Request Master wiki!
 
 ## Function Listings
 
-- [JsonStruct](https://github.com/dicksonlaw583/JsonStruct/wiki/Function-Listings)
 - [MultipartBuffer](MultipartBuffer)
 - [RequestMaster](RequestMaster)
 - [XwfuStruct](XwfuStruct)
