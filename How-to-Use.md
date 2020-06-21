@@ -69,6 +69,7 @@ When available (DELETE, PATCH, POST, PUT), the `body` parameter can accept any o
 - A string
 - A buffer ID
 - An untyped struct (i.e. `{ ... }`). If you specify this for the body, it will be internally transformed into a request body helper according to what you configured for `REQM_DEFAULT_ENCODER`)
+- A `JsonStruct` struct. This will behave like an untyped struct, except the keys can optionally contain characters not normally allowed in instance variable names (e.g. GML keywords, built-in variable/function names, non-alphanumeric-non-underscore characters). For more details on this type, please see [`JsonStruct`'s entry in JSON Struct Wiki](https://github.com/dicksonlaw583/JsonStruct/wiki/Function-Listings#new-jsonstruct).
 - A explicitly-typed request body helper (e.g. `new MultipartBody({ ... })`). If you specify one, this will override the type you configured for `REQM_DEFAULT_ENCODER` for the current request.
 
 ### An Example POST Request

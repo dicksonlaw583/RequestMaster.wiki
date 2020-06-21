@@ -11,11 +11,11 @@ reqm_test_requests();
 
 The first line contains tests for the encoding and decoding functions, which can be run anywhere.
 
-The second line contains live request tests conducted by `objRequestMaster_test`. **You must either comment out this line, or set up the request target as described below.**
+The second line contains live request tests conducted by `objRequestMaster_test`. **You must either comment out this line, or run the tests from a device that can access [https://request-master-test-target.herokuapp.com/echo_request.php](https://request-master-test-target.herokuapp.com/echo_request.php).**
 
-### Setting up the request target
+### Setting up the request target (optional)
 
-The project contains an Included File named `echo_request.php`, which must be served from a server environment running PHP 7.x or higher.
+The project contains an Included File named `echo_request.php`, which can be served from a server environment running PHP 7.x or higher.
 
 In a local setup, you may use [XAMPP](https://www.apachefriends.org/index.html) on Windows, or [MAMP](https://www.mamp.info/en/mamp) on Mac OS X, or an equivalent stack using Docker or Vagrant.
 
@@ -27,7 +27,7 @@ Once you have set up the request target, visit it using the browser **on the dev
 After confirming your setup, go to `objRequestMaster_test`'s User Event 14 and input your URL between the marked comments, like this:
 ```
 /* START CUSTOM URL SETUP HERE */
-url = "https://www.myexamplehost.com/tests/echo_request.php";
+url = "http://localhost:8080/tests/echo_request.php";
 /* END CUSTOM URL SETUP HERE */
 ```
 

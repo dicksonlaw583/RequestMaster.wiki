@@ -2,7 +2,7 @@
 
 ### `MultipartDataBuilder(data)`
 
-This sets up a utility factory for generating the buffer body for a `multipart/form-data` request and its associated request headers. Example of usage:
+This sets up a utility factory for generating the buffer body for a `multipart/form-data` request and its associated request headers. The data can be a struct or a `JsonStruct`. Example of usage:
 
 ```
 var mpdb = new MultipartDataBuilder({
