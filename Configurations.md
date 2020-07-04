@@ -11,8 +11,8 @@ Available options are:
 	- Any expression containing an instance ID.
 - `REQM_DEFAULT_DECODER`: Set the default response text decoder here. Valid values include:
 	- `string`: Don't decode the response at all, treat it as-is.
-	- `jsons_encode`: (Default) Decode JSON response to structs using the JSON Struct extension.
-	- `json_encode`: Decode JSON response to maps using the built-in JSON decoder.
+	- `jsons_decode`: (Default) Decode JSON response to structs using the JSON Struct extension.
+	- `json_decode`: Decode JSON response to maps using the built-in JSON decoder.
 	- The name of any function that takes a string and returns a decoded result.
 - `REQM_DEFAULT_ENCODER`: Set the default request body encoder here. When an untyped struct is passed as the request body (i.e. those created using the `{...}` syntax, instead of `new`), it will be passed into a constructor to create a body helper, which sets required headers and helps mediate the request.
 	- `XwfuBody`: (Default) Encode as a URL-encoded body (`application/x-www-form-urlencoded`). Unless otherwise specified, this is usually the format accepted by APIs.
