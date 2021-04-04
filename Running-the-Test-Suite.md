@@ -1,6 +1,6 @@
 ## Running the Test Suite
 
-The source code in the repository contains the test suites for Request Master and all of its dependencies (including JSON Struct).
+The source code in the repository contains the test suites for Request Master and all of its dependencies (including the optional JSON Struct).
 
 In the Room Creation Code of the only room in the project, you will see 2 lines:
 
