@@ -68,10 +68,12 @@ new BufferPart(binData)
 
 ### `FilePart(filepath)`
 
-This represents a file attachment from an actual file. Example:
+This represents a binary file attachment. Example:
 ```
 new FilePart(working_directory + "twerking_turtle.gif")
 ```
+
+On VM and YYC exports, this type can be used for both binary and text files. On HTML5, this type can only be used for emulated files saved using buffer-saving functions (which include files downloaded using `xhr_download` with `textMode` off).
 
 #### Fields
 
@@ -94,6 +96,29 @@ new StringFilePart("example.txt", "Hello World!\nGoodbye World!")
 - `body`: The body of the emulated file.
 - `filename`: The name of the emulated file.
 - `mimeType`: The MIME type of the emulated file. Is automatically computed using the extension on `filename`, but can be manually specified if desired.
+
+#### Methods
+
+- `writeToMultipartBuffer(buffer, key, boundary)`: Write to the buffer with the given key and part boundary. For use by `MultipartDataBuilder.getBuffer()`.
+
+### `TextFilePart(filepath, <opts>)`
+
+This represents a text file attachment from an actual file. Example:
+```
+new TextFilePart(working_directory + "readme.md")
+```
+
+#### Fields
+
+- `filepath`: The given path to the attached file.
+- `mimeType`: The MIME type of the file. Is automatically computed based on the extension on `filepath`, but can be manually specified if desired.
+- `newline`: The newline used in the file. Default: `"\r\n"`
+- `trailingNewline`: Whether to end the file with a newline. Default: `false`
+
+`newline` and `trailingNewline` can be optionally be set in the constructor using a struct passed as a parameter:
+```
+new TextFilePart(working_directory + "level1.data", { newline: "\n", trailingNewline: true })
+```
 
 #### Methods
 

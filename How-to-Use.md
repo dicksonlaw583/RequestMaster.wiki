@@ -158,5 +158,6 @@ The `done` and `fail` options in `xhr_download` take `XhrDownloadResponse` struc
 - `url`: The URL being requested.
 - `sha1Expected`: The SHA1 hash expected of the download (Available only when the `sha1` option is given).
 - `sha1Received`: The SHA1 hash of the download (Available only when the `sha1` option is given).
+- `textMode`: Specify whether to write the downloaded file's contents using `file_text_write_string` (`true`) or `buffer_save_ext` (`false`). **On the HTML5 export, this must be set to `true` if you wish to use the resulting emulated file with [text file functions](https://manual.yoyogames.com/#t=GameMaker_Language%2FGML_Reference%2FFile_Handling%2FText_Files%2FText_Files.htm) or [INI file functions](https://manual.yoyogames.com/#t=GameMaker_Language%2FGML_Reference%2FFile_Handling%2FIni_Files%2FIni_Files.htm).** Default: `false`
 - `isSuccessful()`: Return whether the download and SHA1 validation (if given) were successful.
 - `isSha1Validated()`: Return whether the SHA1 hash is matched. If the `sha1` option was not given, this always returns true.
