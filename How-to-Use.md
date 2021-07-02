@@ -48,7 +48,7 @@ The `options` parameter is an untyped struct specifying additional properties fo
 - `done`: Specify a callback method that accepts a `XhrResponse` struct and performs actions on it when successful.
 - `fail`: Specify a callback method that accepts a `XhrResponse` struct and performs actions on it when the request is unsuccessful and/or the decoder throws an exception.
 - `progress`: Specify a callback method that accepts the current download progress and the total size of the download, and performs actions on it when the request is in progress.
-- `subject`: Specify an instance ID to bind callback methods to. The daemon will also monitor its existence, and self-destruct if it no longer exists. If specified as `noone`, the daemon will not monitor anything else. Leave unspecified to use the default set by `REQM_DEFALT_SUBJECT`.
+- `subject`: Specify an instance ID to bind callback methods to. The daemon will also monitor its existence, and self-destruct if it no longer exists. If specified as `noone`, the daemon will not monitor anything else. Leave unspecified to use the default set by `REQM_DEFAULT_SUBJECT`.
 
 ### The `XhrResponse` Class
 
@@ -102,3 +102,61 @@ xhr_post("https://api.imgur.com/3/image.json", new MultipartBody({
 ```
 
 This request uses an explicit `MultipartBody`, which is required for standard file uploads. It also adds an `Authorization` header required by the API endpoint.
+
+### Downloading Files
+
+Starting with v1.2.0, you can also download files in a binary-safe way to a string path or a buffer using `xhr_download(url, filename_or_buffer, options)`. It does not support encoding or decoding, but it optionally supports SHA1 validation for more critical files. 
+
+### A Quick Download
+
+```
+xhr_download("http://web.archive.org/web/20060821000040im_/http://gamemaker.nl/images/header.jpg", working_directory + "gmlegacy.jpg", {
+	done: function(res) {
+		sprite_index = sprite_add(res.file, 1, false, false, 0, 0);
+	},
+	fail: function(res) {
+		show_message("Failed to download the image!");
+	}
+});
+```
+
+**Technical Note:** This example does not work in the HTML5 export.
+
+### A SHA1-Validated Download
+
+`xhr_download` supports validating the downloaded result by providing a known SHA1 value in the `sha1` option key. If the SHA1 hash of the result does not match the one given, the `fail` callback is called, and if targeting a file, the file will not be written to.
+
+```
+xhr_download("http://web.archive.org/web/20060821000040im_/http://gamemaker.nl/images/header.jpg", working_directory + "gmlegacy.jpg", {
+	sha1: "e49f3280aa16efb9955e123802b25d78bf5475e4",
+	done: function(res) {
+		sprite_index = sprite_add(res.file, 1, false, false, 0, 0);
+	},
+	fail: function(res) {
+		if (res.httpStatus == 200) {
+			if (!res.isSha1Validated()) {
+				show_message("Hash mismatch!\nExpected: " + res.sha1Expected + "\nReceived: " + res.sha1Received);
+			}
+		} else {
+			show_message("Failed to download the image!");
+		}
+	}
+});
+```
+
+**Technical Note:** This example does not work in the HTML5 export.
+
+### The `XhrDownloadResponse` Class
+
+The `done` and `fail` options in `xhr_download` take `XhrDownloadResponse` structs, which describe the outcome of the download. It has the following properties:
+
+- `data`: The buffer holding the full response. **Notice:** If the download targeted a file, this buffer will be freed after the callback is over.
+- `file`: The file being downloaded to. If the download didn't target a file, this will contain `undefined`.
+- `handle`: The asynchronous request ID returned by `http_request`.
+- `headers`: A map containing the headers of the response.
+- `httpStatus`: The HTTP status code of the response (e.g. 200).
+- `url`: The URL being requested.
+- `sha1Expected`: The SHA1 hash expected of the download (Available only when the `sha1` option is given).
+- `sha1Received`: The SHA1 hash of the download (Available only when the `sha1` option is given).
+- `isSuccessful()`: Return whether the download and SHA1 validation (if given) were successful.
+- `isSha1Validated()`: Return whether the SHA1 hash is matched. If the `sha1` option was not given, this always returns true.
