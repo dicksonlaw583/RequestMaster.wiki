@@ -15,7 +15,7 @@ The `options` parameter is an untyped struct specifying additional properties fo
 - `progress`: Specify a callback method that accepts the current download progress and the total size of the download, and performs actions on it when the download is in progress.
 - `sha1`: Specify the SHA1 hash to expect from the download.
 - `subject`: Specify an instance ID to bind callback methods to. The daemon will also monitor its existence, and self-destruct if it no longer exists. If specified as `noone`, the daemon will not monitor anything else. Leave unspecified to use the default set by `REQM_DEFALT_SUBJECT`.
-- `textMode`: Specify whether to write the downloaded file's contents using `file_text_write_string` (`true`) or `buffer_save_ext` (`false`). **On the HTML5 export, this must be set to `true` if you wish to use the resulting emulated file with [text file functions](https://manual.yoyogames.com/#t=GameMaker_Language%2FGML_Reference%2FFile_Handling%2FText_Files%2FText_Files.htm) or [INI file functions](https://manual.yoyogames.com/#t=GameMaker_Language%2FGML_Reference%2FFile_Handling%2FIni_Files%2FIni_Files.htm).** Default: `false`
+- `textMode`: Specify whether to write the downloaded file's contents using `file_text_write_string` (`true`) or `buffer_save_ext` (`false`). **On the HTML5 and OperaGX exports, this must be set to `true` if you wish to use the resulting emulated file with [text file functions](https://manual.yoyogames.com/#t=GameMaker_Language%2FGML_Reference%2FFile_Handling%2FText_Files%2FText_Files.htm) or [INI file functions](https://manual.yoyogames.com/#t=GameMaker_Language%2FGML_Reference%2FFile_Handling%2FIni_Files%2FIni_Files.htm).** Default: `false`
 
 ## Classes
 
@@ -39,3 +39,4 @@ The `done` and `fail` options take `XhrDownloadResponse` structs, which describe
 - `isSuccessful()`: Return whether the download is considered successful (HTTP status is 2xx, SHA1 hash matches if given).
 - `isSha1Validated()`: Return whether the SHA1 hash is matched. If the `sha1` option was not given, this always returns true.
  
+
