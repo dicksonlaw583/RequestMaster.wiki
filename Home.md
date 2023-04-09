@@ -12,4 +12,4 @@ Welcome to the Request Master wiki!
 - [Downloading Files](Downloading-Files)
 - [MultipartBuffer](MultipartBuffer)
 - [RequestMaster](RequestMaster)
-- [`URL-Encoding Utilities](URL-Encoding-Utilities)
+- [URL-Encoding Utilities](URL-Encoding-Utilities)
