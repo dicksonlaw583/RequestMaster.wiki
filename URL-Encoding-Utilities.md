@@ -1,4 +1,4 @@
-## Extension Functions
+## URL Encoding Utilities
 
 - `xwfu_encode(thing)`: URL-encodes the given value. If the value is a:
 	- String: Return its URL-encoded result.
