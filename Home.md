@@ -9,8 +9,8 @@ Welcome to the Request Master wiki!
 
 ## Function Listings
 
-- [Request Body Classes](Request-Body-Classes)
-- [Downloading Files](Downloading-Files)
-- [Multipart Data Utilities](Multipart-Data-Utilities)
 - [Sending Requests](Sending-Requests)
+- [Downloading Files](Downloading-Files)
+- [Request Body Classes](Request-Body-Classes)
 - [URL-Encoding Utilities](URL-Encoding-Utilities)
+- [Multipart Data Utilities](Multipart-Data-Utilities)
