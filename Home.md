@@ -10,6 +10,6 @@ Welcome to the Request Master wiki!
 ## Function Listings
 
 - [Downloading Files](Downloading-Files)
-- [MultipartBuffer](MultipartBuffer)
+- [Multipart Data Utilities](Multipart-Data-Utilities)
 - [Sending Requests](Sending-Requests)
 - [URL-Encoding Utilities](URL-Encoding-Utilities)

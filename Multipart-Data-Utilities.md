@@ -1,4 +1,4 @@
-## Classes
+## Multipart Data Utilities
 
 ### `MultipartDataBuilder(data)`
 
@@ -28,7 +28,7 @@ The example above contains 2 keys containing plain strings and 1 key containing 
 - `getHeaderMap()`: Return a map containing the prerequisite headers for the encoded struct request body. *Use only after `getBuffer()` is called!*
 - `writeHeaderMap(map)`: Write the prerequisite headers for the encoded struct request body to an existing map. *Use only after `getBuffer()` is called!*
 
-## Part Classes
+## File Part Classes
 
 ### `BufferFilePart(filename, buffer)`
 
