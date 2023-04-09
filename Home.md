@@ -9,9 +9,7 @@ Welcome to the Request Master wiki!
 
 ## Function Listings
 
-This library comes as a suite of 4 sub-libraries. `MultipartBuffer` and `XwfuStruct` can be used independently if you wish to integrate them with existing code using conventional HTTP functions.
-
-- [DownloadMaster](DownloadMaster)
+- [Downloading Files](Downloading-Files)
 - [MultipartBuffer](MultipartBuffer)
 - [RequestMaster](RequestMaster)
 - [XwfuStruct](XwfuStruct)

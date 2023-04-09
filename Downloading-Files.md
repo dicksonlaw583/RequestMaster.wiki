@@ -1,6 +1,6 @@
-# DownloadMaster
+# Downloading Files
 
-## Extension Functions
+## Script Functions
 
 - `xhr_download(url, filename_or_buffer, options)`: Download from the given URL to the given file name or buffer ID.
 
