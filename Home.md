@@ -11,5 +11,5 @@ Welcome to the Request Master wiki!
 
 - [Downloading Files](Downloading-Files)
 - [MultipartBuffer](MultipartBuffer)
-- [RequestMaster](RequestMaster)
+- [Sending Requests](Sending-Requests)
 - [URL-Encoding Utilities](URL-Encoding-Utilities)

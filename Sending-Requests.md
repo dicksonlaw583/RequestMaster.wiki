@@ -1,4 +1,4 @@
-## Extension Functions
+## Sending Requests
 
 - `xhr_request(verb, url, body, options)`: Send off a HTTP request, then return the asynchronous request ID.
 
