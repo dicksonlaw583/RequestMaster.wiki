@@ -12,6 +12,9 @@ These functions are shorthands for sending requests with specific verbs.
 - `xhr_trace(url, options)`
 
 #### Verbs With Body
+
+The body may be specified as an untyped struct or one of the [request body class types](Request-Body-Classses).
+
 - `xhr_delete(url, body, options)`
 - `xhr_patch(url, body, options)`
 - `xhr_post(url, body, options)`
